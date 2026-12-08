@@ -18,3 +18,7 @@ desktop.ini
 # Env
 .env
 .env.local
+
+# Build
+node_modules/
+dist/

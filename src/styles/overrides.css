@@ -1,0 +1,116 @@
+/* Site-specific styles added on top of the template (public/assets/css/style.css). */
+
+/* Tool names under Skills & Services */
+.tool-pill {
+  display: inline-block;
+  padding: 8px 18px;
+  margin: 0 10px 10px 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 30px;
+  font-size: 14px;
+}
+
+/* Work experience table */
+.awards .exp-role {
+  padding-right: 40px;
+}
+
+@media (max-width: 767px) {
+  /* Columns stack on phones, so the Role / Company / Period labels no longer line up. */
+  .awards .exp-columns {
+    display: none;
+  }
+  .awards .exp-role {
+    padding-right: 15px;
+    margin-bottom: 10px;
+  }
+}
+
+/* Home hero on tablets and phones: darken the photo behind the text so it stays readable. */
+@media (max-width: 991px) {
+  .header-personal[data-overlay-dark]:before {
+    opacity: 1;
+    background: linear-gradient(
+      90deg,
+      rgba(15, 15, 15, 0.92) 0%,
+      rgba(15, 15, 15, 0.78) 55%,
+      rgba(15, 15, 15, 0.45) 100%
+    );
+  }
+}
+
+/* Phone menu: solid background so the links do not sit on top of the page content. */
+@media (max-width: 991px) {
+  .navbar .navbar-collapse.show {
+    background: #0f0f0f;
+  }
+}
+
+/* Image viewer */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px 24px;
+  background: rgba(8, 8, 8, 0.94);
+  cursor: zoom-out;
+  animation: lightbox-in 0.25s ease-out;
+}
+
+.lightbox figure {
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: default;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: calc(100vh - 140px);
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.lightbox figcaption {
+  margin-top: 16px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+  border-color: #fff;
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox {
+    animation: none;
+  }
+}
