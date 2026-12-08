@@ -3,7 +3,7 @@ import usePageMeta from '../hooks/usePageMeta.js';
 import PageHeader from '../components/PageHeader.jsx';
 
 export default function NotFound() {
-  usePageMeta('Page not found — Putra Andara', 'This page does not exist.');
+  usePageMeta('Page not found — Putra Andara', 'This page does not exist.', { noindex: true });
 
   return (
     <>

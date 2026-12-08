@@ -1,5 +1,8 @@
 // All of the site's text content lives here, so it can be edited in one place.
 
+// The public address of the site. Also written in index.html, public/sitemap.xml and public/robots.txt.
+export const SITE_URL = 'https://putra-andara.vercel.app';
+
 export const EMAIL = 'putraemirrezaandara@gmail.com';
 export const LOCATION = 'West Jakarta, Indonesia';
 export const ROLE = 'Senior UX & 3D Designer';
