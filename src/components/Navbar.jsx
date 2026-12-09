@@ -27,7 +27,7 @@ export default function Navbar() {
   return (
     <nav className={`navbar navbar-expand-lg bord blur${scrolled ? ' nav-scroll' : ''}`}>
       <div className="container o-hidden">
-        <Link className="logo" to="/" aria-label="Putra Andara — home">
+        <Link className="logo" to="/" aria-label="Putra Andara, home">
           <span className="fz-22 fw-700">
             Putra<span className="main-color">.</span>
           </span>
@@ -71,7 +71,7 @@ export default function Navbar() {
 
         <div className="contact-button">
           <Link to="/contact" className="butn butn-sm butn-bg main-colorbg radius-5">
-            <span className="text">Let&rsquo;s contact</span>
+            <span className="text">Let&rsquo;s talk</span>
           </Link>
         </div>
       </div>

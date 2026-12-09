@@ -42,22 +42,22 @@ export const SERVICES = [
     title: 'UX / UI Design',
     icon: '/assets/imgs/serv-icons/3.png',
     tags: ['User flows', 'Wireframing', 'Prototyping', 'Design systems'],
-    text: 'UX for web and mobile products: user flows, wireframes, UI design and reusable Figma components, with clear handoff for developers.',
+    text: 'I map user flows, wireframe and design the UI for web and mobile products in Figma, then hand developers reusable components they can build from.',
     link: { href: '/ui-ux' },
   },
   {
     title: '3D Design',
     icon: '/assets/imgs/serv-icons/4.png',
     tags: ['3D modelling', 'Rendering', 'Interactive web 3D'],
-    text: '300+ 3D assets for product pages and marketing, plus interactive 3D views built into the website so shoppers can inspect a product before buying.',
+    text: 'I have made 300+ 3D assets for product pages and marketing. Some are interactive 3D views on the website, so shoppers can look a product over before they buy.',
     link: { href: SKETCHFAB, external: true },
   },
   {
     title: 'Visual Design',
     icon: '/assets/imgs/serv-icons/5.png',
     tags: ['Branding', 'Motion graphics', 'Social & e-commerce'],
-    text: 'Branding, social media content, e-commerce visuals, motion graphics and print for client campaigns.',
-    link: { image: OTJOEH_FULL, imageTitle: 'OTJOEH Coffee — branding' },
+    text: 'Branding and campaign work for clients: social media content, e-commerce visuals, motion graphics and print.',
+    link: { image: OTJOEH_FULL, imageTitle: 'OTJOEH Coffee branding' },
   },
 ];
 
@@ -85,7 +85,7 @@ export const WORK_CATEGORIES = [
     subTitle: 'Design',
     label: 'Branding & social',
     img: OTJOEH,
-    link: { image: OTJOEH_FULL, imageTitle: 'OTJOEH Coffee — branding' },
+    link: { image: OTJOEH_FULL, imageTitle: 'OTJOEH Coffee branding' },
   },
   {
     title: '3D',
@@ -100,28 +100,28 @@ export const JOBS = [
   {
     role: 'Senior UI/UX & 3D Designer',
     company: 'PT. Equinox Technology Indonesia',
-    period: 'Aug 2023 — Present',
-    note: 'UX for web and mobile products, 300+ 3D assets, interactive 3D on the website.',
+    period: 'Aug 2023 - Present',
+    note: 'UX for web and mobile products, plus the 3D models and interactive 3D views on the website.',
   },
   {
     role: 'Graphic Designer (Freelance)',
     company: 'Mevion Design',
-    period: 'May 2023 — Jul 2023',
+    period: 'May 2023 - Jul 2023',
     note: 'Social, e-commerce and promotional design for a Malaysia-based creative agency.',
   },
   {
     role: 'Graphic Designer',
     company: 'PT. Sanes Haratis Art Production',
-    period: 'Aug 2019 — Apr 2023',
+    period: 'Aug 2019 - Apr 2023',
     note: 'Branding, digital marketing, motion graphics, video and print for client projects.',
   },
 ];
 
 export const EDUCATION = {
-  role: 'Diploma III — Finance and Banking',
+  role: 'Diploma III, Finance and Banking',
   company: 'Siliwangi University',
-  period: 'Aug 2018 — Jul 2021',
-  note: 'Moved into design early through self-study and hands-on work.',
+  period: 'Aug 2018 - Jul 2021',
+  note: 'I taught myself design while studying and was working as a designer before I graduated.',
 };
 
 export const UIUX_PROJECTS = [

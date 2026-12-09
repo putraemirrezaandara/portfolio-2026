@@ -8,7 +8,7 @@ export default function About() {
           <div className="col-lg-5 valign" data-reveal>
             <div className="profile-img">
               <div className="img">
-                <img src="/assets/imgs/header/p2.jpg" alt="Putra Andara" width="1000" height="1400" loading="lazy" />
+                <img src="/assets/imgs/header/p2.jpg" alt="Putra Andara" width="1000" height="1400" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -18,14 +18,14 @@ export default function About() {
               <h6 className="sub-title main-color mb-30">About Me</h6>
               <div className="text">
                 <h4 className="mb-30">
-                  I&rsquo;m a <span className="fw-200">{ROLE}</span> from West Jakarta, Indonesia, working where UX
-                  design meets 3D visualisation.
+                  I&rsquo;m a <span className="fw-200">{ROLE}</span> based in West Jakarta, Indonesia. My work is
+                  split between UX design and 3D visualisation.
                 </h4>
                 <p>
-                  I have 5+ years of experience on digital products, currently at PT. Equinox Technology Indonesia. I
-                  enjoy figuring out how things should work for users, and then making them look good too — from
-                  wireframes and UI design to 300+ 3D assets for web and promotional use. I work closely with product
-                  managers and developers, and keep handoff smooth so good design makes it into the final product.
+                  I currently work at PT. Equinox Technology Indonesia, where I design web and mobile products and
+                  build the 3D models used on the website and in promotions. I like working out how something should
+                  work for the person using it, then making it look good. I work closely with product managers and
+                  developers, and I try to hand off files that are easy to build from.
                 </p>
 
                 <div className="numbers mt-50">

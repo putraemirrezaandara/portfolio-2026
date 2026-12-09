@@ -6,9 +6,9 @@ export default function Services() {
     <section id="services" className="services-clas">
       <div className="container section-padding bord-bottom-grd pt-0">
         <div className="sec-head mb-80" data-reveal>
-          <span className="sub-title main-color mb-5">What I Do</span>
+          <span className="sub-title main-color mb-5">Skills</span>
           <h3 className="fw-600 fz-50 text-u">
-            Skills <span className="fw-200">&amp; Services.</span>
+            What I <span className="fw-200">Do.</span>
           </h3>
         </div>
 

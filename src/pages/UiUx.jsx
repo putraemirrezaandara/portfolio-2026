@@ -5,7 +5,7 @@ import CallMarquee from '../components/CallMarquee.jsx';
 
 export default function UiUx() {
   usePageMeta(
-    'UI / UX Design — Putra Andara',
+    'UI / UX Design | Putra Andara',
     'UI/UX work by Putra Andara on three live e-commerce websites: Sohnne, Enigwatch and Sofatica.'
   );
 

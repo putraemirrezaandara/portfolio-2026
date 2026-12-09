@@ -8,9 +8,20 @@ export default function Cursor() {
   useEffect(() => {
     const cursor = ref.current;
 
+    // The dot is moved with "translate", which the browser can do without redoing the
+    // page layout, and at most once per screen refresh however fast the mouse reports.
+    let x = 0;
+    let y = 0;
+    let frame = 0;
+    const place = () => {
+      frame = 0;
+      cursor.style.translate = `${x}px ${y}px`;
+    };
+
     const onMove = (e) => {
-      cursor.style.left = `${e.clientX}px`;
-      cursor.style.top = `${e.clientY}px`;
+      x = e.clientX;
+      y = e.clientY;
+      if (!frame) frame = requestAnimationFrame(place);
 
       const target = e.target instanceof Element ? e.target : null;
       cursor.classList.toggle('cursor-active', Boolean(target && target.closest('a, .cursor-pointer')));
@@ -34,9 +45,10 @@ export default function Cursor() {
       }
     };
 
-    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mousemove', onMove, { passive: true });
     document.addEventListener('mouseout', onOut);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseout', onOut);
     };

@@ -10,8 +10,8 @@ import CallMarquee from '../components/CallMarquee.jsx';
 
 export default function Home() {
   usePageMeta(
-    'Putra Emirreza Andara — Senior UX & 3D Designer',
-    'Portfolio of Putra Emirreza Andara, Senior UX and 3D Designer in West Jakarta with 5+ years of experience.'
+    'Putra Emirreza Andara | Senior UX & 3D Designer',
+    'Putra Emirreza Andara is a Senior UX and 3D Designer in West Jakarta. UX and UI for web and mobile products, 3D product models and branding.'
   );
 
   useEffect(() => {

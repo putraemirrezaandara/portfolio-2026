@@ -13,7 +13,8 @@ export default function Loader() {
     const path = ref.current.querySelector('#svg');
     const tl = gsap.timeline();
 
-    tl.to('.loader-wrap-heading .load-text', { delay: 1.5, y: -100, opacity: 0 });
+    // delay: how long the word "Loading" stays before the curtain lifts.
+    tl.to('.loader-wrap-heading .load-text', { delay: 0.8, y: -100, opacity: 0 });
     tl.to(path, { duration: 0.5, attr: { d: CURVE }, ease: 'power2.easeIn' }).to(path, {
       duration: 0.5,
       attr: { d: FLAT },

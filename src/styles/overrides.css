@@ -15,14 +15,52 @@
   padding-right: 40px;
 }
 
-@media (max-width: 767px) {
-  /* Columns stack on phones, so the Role / Company / Period labels no longer line up. */
+@media (max-width: 991px) {
+  /* The role sits on its own line on tablets and phones, so the Role / Company / Period
+     labels no longer line up with what is under them. */
   .awards .exp-columns {
     display: none;
   }
+  /* Rows start at the same left edge as the section heading above them. */
+  .awards .item-line,
+  .awards .item-title {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .awards .item-line .project-date span {
+    margin-left: 0;
+  }
   .awards .exp-role {
-    padding-right: 15px;
+    padding-right: 0;
     margin-bottom: 10px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  /* Tablets: company on the left, dates against the right edge of the same line. */
+  .awards .item-line > div.project-date {
+    justify-content: flex-end;
+    text-align: right;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Company and dates stack on phones; keep the dates on the left with everything else. */
+  .awards .item-line > div:last-of-type {
+    text-align: left;
+    margin-top: 4px;
+  }
+}
+
+/* Touch screens have no hover, so a tapped row would stay filled in white. */
+@media (hover: none) {
+  .awards .item-line:hover {
+    color: inherit;
+  }
+  .awards .item-line:hover:after {
+    height: 0;
   }
 }
 
@@ -113,4 +151,133 @@
   .lightbox {
     animation: none;
   }
+}
+
+/* Case study pages */
+.case-facts {
+  margin: 0;
+}
+
+.case-facts > div {
+  padding: 18px 0;
+}
+
+.case-facts > div:first-child {
+  padding-top: 0;
+}
+
+.case-facts dt {
+  margin-bottom: 6px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.case-facts dd {
+  margin: 0;
+}
+
+.case-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-section {
+  padding: 40px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.case-section p + p {
+  margin-top: 18px;
+}
+
+/* Notes still to be filled in, and the draft notice. Only ever seen on drafts. */
+.case-todo {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(255, 196, 0, 0.18);
+  color: #ffd257;
+}
+
+.case-draft {
+  margin-bottom: 50px;
+  padding: 14px 18px;
+  border: 1px dashed rgba(255, 196, 0, 0.5);
+  border-radius: 10px;
+  font-size: 14px;
+  color: #ffd257;
+}
+
+@media (max-width: 991px) {
+  .case-facts {
+    margin-top: 50px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Tablet and phone tidy-up. Layout and spacing only: colours, fonts and effects
+   are the same as on a computer screen.
+   --------------------------------------------------------------------------- */
+
+@media (max-width: 991px) {
+  /* The template pads columns by 15px but pulls rows back by only 12px, which left
+     text in columns 3px to the right of headings. Match the two so left edges line up. */
+  .row {
+    margin-left: -15px;
+    margin-right: -15px;
+  }
+
+  /* Menu button: a 44px tap area. The icon stays where it was. */
+  .navbar .navbar-toggler {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    /* Negative top and bottom margins keep the menu bar the height it was. */
+    margin: -11px 18px -11px 0;
+  }
+
+  /* A little more room between the content and the edge of the screen. */
+  main .container,
+  footer .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  /* Tablet hero: keep the intro text clear of the face in the photo. */
+  .header-personal .caption .text {
+    max-width: 440px;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Less empty space between sections on a small screen. */
+  .section-padding {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+  .sec-head.mb-80,
+  .work-grid .row.mb-80 {
+    margin-bottom: 48px !important;
+  }
+
+  /* Contact card: the email address was cut off at the edge of the card. */
+  .contact .info-box {
+    padding: 48px 24px;
+  }
+  .contact .info-box .phone {
+    font-size: 17px !important;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* The cursor dot is positioned from the top-left corner with "translate" (see Cursor.jsx),
+   which moves it without the browser redoing the page layout on every mouse movement. */
+.cursor {
+  left: 0;
+  top: 0;
+  will-change: translate, transform;
 }

@@ -26,22 +26,25 @@ export default function SmoothScroll({ children }) {
 
       window.scrollTo(0, 0);
 
+      // smooth: how long the page takes to catch up with the wheel, in seconds. Higher
+      // feels floatier; much above 1 starts to feel like the page is lagging behind.
+      // Phones and tablets keep their own native scrolling (smoothTouch off, and no
+      // normalizeScroll), which is smoother than anything driven from JavaScript.
       const smoother = ScrollSmoother.create({
         wrapper: '#smooth-wrapper',
         content: '#smooth-content',
-        smooth: reduceMotion ? 0 : 1.6,
-        smoothTouch: 0.1,
-        effects: !reduceMotion,
-        normalizeScroll: true,
+        smooth: reduceMotion ? 0 : 1,
+        smoothTouch: false,
+        effects: false,
         ignoreMobileResize: true,
       });
 
       if (!reduceMotion) {
         gsap.utils.toArray('[data-reveal]').forEach((el) => {
           gsap.from(el, {
-            y: 70,
+            y: 50,
             opacity: 0,
-            duration: 1.1,
+            duration: 0.9,
             ease: 'power3.out',
             scrollTrigger: { trigger: el, start: 'top 88%' },
           });
@@ -49,12 +52,19 @@ export default function SmoothScroll({ children }) {
       }
 
       // Images change the page height as they load; keep the scroll maths in sync.
-      const refresh = () => ScrollTrigger.refresh();
+      // Several images finishing close together share one recalculation, since each
+      // one is a pause the visitor can feel while scrolling.
+      let refreshTimer;
+      const refresh = () => {
+        clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 200);
+      };
       window.addEventListener('load', refresh);
       const images = gsap.utils.toArray('#smooth-content img');
       images.forEach((img) => img.complete || img.addEventListener('load', refresh, { once: true }));
 
       return () => {
+        clearTimeout(refreshTimer);
         window.removeEventListener('load', refresh);
         images.forEach((img) => img.removeEventListener('load', refresh));
         smoother.kill();

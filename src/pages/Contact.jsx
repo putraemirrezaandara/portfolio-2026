@@ -3,7 +3,7 @@ import PageHeader from '../components/PageHeader.jsx';
 import ContactSection from '../components/ContactSection.jsx';
 
 export default function Contact() {
-  usePageMeta('Contact — Putra Andara', 'Get in touch with Putra Andara for UI/UX, graphic and 3D design work.');
+  usePageMeta('Contact | Putra Andara', 'Get in touch with Putra Andara about UX, 3D or graphic design work.');
 
   return (
     <>

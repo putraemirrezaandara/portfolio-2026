@@ -25,7 +25,7 @@ function PlainItem({ text }) {
   );
 }
 
-// The two moving "Get In Touch / Contact Us" bands above the footer.
+// The two moving "Get In Touch / Let's Talk" bands above the footer.
 export default function CallMarquee() {
   return (
     <section className="call-marq section-padding o-hidden">
@@ -42,12 +42,12 @@ export default function CallMarquee() {
       <div className="main-marq bord-item">
         <div className="slide-har st2">
           <div className="box" aria-hidden="true">
-            {repeat('Contact Us').map((t, i) => (
+            {repeat('Let’s Talk').map((t, i) => (
               <PlainItem key={i} text={t} />
             ))}
           </div>
           <div className="box" aria-hidden="true">
-            {repeat('Contact Us').map((t, i) => (
+            {repeat('Let’s Talk').map((t, i) => (
               <PlainItem key={i} text={t} />
             ))}
           </div>

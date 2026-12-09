@@ -60,7 +60,7 @@ export default function ContactSection() {
                 <p>{LOCATION}</p>
               </div>
               <div className="morinfo mt-30 pb-30 bord-thin-bottom">
-                <h6 className="mb-15">Work</h6>
+                <h6 className="mb-15">Role</h6>
                 <p>
                   {ROLE} · {EXPERIENCE}
                 </p>
@@ -165,13 +165,13 @@ export default function ContactSection() {
                         className="butn butn-full butn-bord radius-30"
                         disabled={status === 'sending'}
                       >
-                        <span className="text">{status === 'sending' ? 'Sending…' : 'Let’s Talk'}</span>
+                        <span className="text">{status === 'sending' ? 'Sending…' : 'Send message'}</span>
                       </button>
                     </div>
                     <p className="fz-14 mt-20" role="status" aria-live="polite" data-form-status={status}>
                       {status === 'sent' && (
                         <span className="main-color">
-                          Thanks — your message has been sent. I&rsquo;ll reply by email.
+                          Thanks, your message has been sent. I&rsquo;ll reply by email.
                         </span>
                       )}
                       {status === 'error' && (

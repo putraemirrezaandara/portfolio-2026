@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { UIUX_FILTERS, UIUX_PROJECTS } from '../data/site.js';
+import { caseStudyFor } from '../data/caseStudies.js';
 
 const matches = (project, key) => key === '*' || project.group === key;
 
@@ -49,13 +51,16 @@ export default function UiUxGrid() {
 
       <div className="container">
         <div className="gallery row md-marg" data-reveal>
-          {visible.map((project) => (
+          {visible.map((project) => {
+            const study = caseStudyFor(project.name);
+            return (
             <div className="col-lg-4 col-md-6 items" key={project.name}>
               <div className="item mb-50">
                 <a href={project.href} target="_blank" rel="noreferrer" className="img d-block">
                   <img
+                    decoding="async"
                     src={project.img}
-                    alt={`${project.name} — home page`}
+                    alt={`${project.name} home page`}
                     className="radius-10"
                     width="1600"
                     height="1000"
@@ -65,6 +70,11 @@ export default function UiUxGrid() {
                   <div>
                     <span className="p-color mb-5 sub-title">{project.type}</span>
                     <h6>{project.name}</h6>
+                    {study && (
+                      <Link to={`/ui-ux/${study.slug}`} className="underline fz-14 mt-10 d-inline-block">
+                        Read the case study
+                      </Link>
+                    )}
                   </div>
                   <div className="ml-auto">
                     <a
@@ -79,7 +89,8 @@ export default function UiUxGrid() {
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

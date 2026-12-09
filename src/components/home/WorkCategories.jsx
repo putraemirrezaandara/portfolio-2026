@@ -26,9 +26,9 @@ export default function WorkCategories() {
         <div className="sec-head mb-80" data-reveal>
           <div className="d-flex align-items-center">
             <div>
-              <span className="sub-title main-color mb-5">Selected Work</span>
+              <span className="sub-title main-color mb-5">Portfolio</span>
               <h3 className="fw-600 fz-50 text-u">
-                Work <span className="fw-200">Categories.</span>
+                Selected <span className="fw-200">Work.</span>
               </h3>
             </div>
             <div className="ml-auto">
@@ -64,7 +64,7 @@ export default function WorkCategories() {
                     </SmartLink>
                   </div>
                   <div className="img">
-                    <img src={item.img} alt={`${item.title} ${item.subTitle}`} className="radius-15" />
+                    <img src={item.img} alt={`${item.title} ${item.subTitle}`} className="radius-15" decoding="async" />
                   </div>
                 </div>
               </SwiperSlide>

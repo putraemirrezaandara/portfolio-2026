@@ -14,18 +14,26 @@ export default function ProgressScroll() {
     path.style.strokeDasharray = `${length} ${length}`;
     path.style.strokeDashoffset = length;
     path.getBoundingClientRect();
-    path.style.transition = 'stroke-dashoffset 10ms linear';
 
-    const update = () => {
+    // Redrawn at most once per screen refresh, not once per scroll event.
+    let frame = 0;
+    const draw = () => {
+      frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const progress = max > 0 ? window.scrollY / max : 0;
       path.style.strokeDashoffset = length - progress * length;
       wrap.classList.toggle('active-progress', window.scrollY > 150);
     };
+    const update = () => {
+      if (!frame) frame = requestAnimationFrame(draw);
+    };
 
-    update();
+    draw();
     window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', update);
+    };
   }, []);
 
   const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
