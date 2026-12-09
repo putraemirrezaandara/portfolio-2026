@@ -8,9 +8,7 @@
 // Text inside [square brackets] is a note to fill in. It shows highlighted on the page.
 // Replace the whole bracket, including the brackets, with the real text.
 
-const PUBLISHED = [];
-
-const DRAFTS = [
+const PUBLISHED = [
   {
     slug: 'sohnne',
     name: 'Sohnne',
@@ -58,6 +56,8 @@ const DRAFTS = [
     ],
   },
 ];
+
+const DRAFTS = [];
 
 const CASE_STUDIES = import.meta.env.DEV
   ? [...PUBLISHED, ...DRAFTS.map((study) => ({ ...study, draft: true }))]

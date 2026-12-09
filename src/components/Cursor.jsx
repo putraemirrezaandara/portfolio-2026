@@ -8,6 +8,10 @@ export default function Cursor() {
   useEffect(() => {
     const cursor = ref.current;
 
+    // Phones and tablets have no mouse, so there is nothing to follow.
+    // (The dot itself is hidden there in overrides.css.)
+    if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return undefined;
+
     // The dot is moved with "translate", which the browser can do without redoing the
     // page layout, and at most once per screen refresh however fast the mouse reports.
     let x = 0;

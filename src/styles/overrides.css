@@ -281,3 +281,10 @@
   top: 0;
   will-change: translate, transform;
 }
+
+/* No cursor dot on phones and tablets: by screen width, and on any touch screen. */
+@media (max-width: 991px), (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}

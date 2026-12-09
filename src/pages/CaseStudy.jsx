@@ -19,7 +19,9 @@ function Text({ children }) {
 }
 
 function Study({ study }) {
-  usePageMeta(`${study.name} case study | Putra Andara`, study.summary, { noindex: study.draft });
+  // Kept out of search results while it is a draft or still has [notes to fill in].
+  const unfinished = JSON.stringify(study).includes('[');
+  usePageMeta(`${study.name} case study | Putra Andara`, study.summary, { noindex: study.draft || unfinished });
 
   return (
     <>
